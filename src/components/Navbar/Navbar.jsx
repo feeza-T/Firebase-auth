@@ -4,7 +4,7 @@ import { AuthContext } from '../AuthProvider/AuthProvider';
 
 const Navbar = ()=>{
 
-  const {user } = useContext(AuthContext);
+  const {user ,logOut} = useContext(AuthContext);
   console.log(user)
 
   
@@ -33,8 +33,13 @@ const Navbar = ()=>{
       </ul>
     </div>
     <div className="navbar-end">
-      <a className='text-red-500'/>{user && user.email}
+      <a className='text-red-500'/>{user? <div>
+        {user.email}
+       <button onClick={() => logOut()}>Logout</button> 
+    </div> : " "
+}
     </div>
+
   </div>
 
   <div className="collapse-content lg:hidden z-1">
