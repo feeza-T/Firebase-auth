@@ -30,6 +30,12 @@ const Navbar = ()=>{
           <li>
             <Link to='/register'>Register</Link>
         </li>
+
+        {user && <li>
+            <Link to='/about'>About</Link>
+        </li>
+         }
+       
       </ul>
     </div>
     <div className="navbar-end">
